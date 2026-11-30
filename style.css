@@ -25,6 +25,14 @@ body {
     background: #f6f5f8;
     font-family: Arial, Helvetica, sans-serif;
 }
+
+.pagina {
+    display: grid;
+    grid-template-columns: minmax(480px, 1fr) minmax(420px, 0.92fr);
+    min-height: 100vh;
+    width: 100%;
+}
+
 .area-formulario {
     display: flex;
     align-items: center;
@@ -199,4 +207,45 @@ body {
 
 .botao.enviar:hover {
     background: var(--roxo-escuro);
+}
+
+.painel-lateral {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 55px 34px 43px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #5944c8 0%, #4933b0 55%, #39258f 100%);
+}
+
+.painel-lateral::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(75%, 520px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.055);
+    content: "";
+    transform: translate(-50%, -55%);
+}
+
+.ilustracao {
+    position: relative;
+    display: block;
+    width: min(100%, 510px);
+    max-height: 66vh;
+    object-fit: contain;
+}
+
+.logo {
+    position: relative;
+    display: block;
+    width: min(220px, 54%);
+    height: auto;
+    margin-top: 38px;
+    object-fit: contain;
 }
