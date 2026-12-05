@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#4b35b8">
     <title>Formulário de inscrição</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <main class="pagina">
@@ -50,14 +51,14 @@
 
                     <div class="campo">
                         <label for="email">E-mail</label>
-                        <input type="text" id="email" name="email" autocomplete="email">
-                        <small class="erro" id="erro-email"></small>
+                        <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erro-email">
+                        <small class="erro" id="erro-email" aria-live="polite"></small>
                     </div>
 
                     <div class="campo">
                         <label for="telefone">Telefone</label>
-                        <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel">
-                        <small class="erro" id="erro-telefone"></small>
+                        <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel" aria-describedby="erro-telefone">
+                        <small class="erro" id="erro-telefone" aria-live="polite"></small>
                     </div>
 
                     <div class="termos">
