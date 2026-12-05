@@ -133,7 +133,12 @@ formulario.addEventListener('submit', evento => {
         }
     }
 
-    primeiroInvalido?.focus();
+    if (primeiroInvalido) {
+        primeiroInvalido.focus();
+        return;
+    }
+
+    formulario.reset();
 });
 
 formulario.querySelector('button.enviar').type = 'submit';
