@@ -1,5 +1,56 @@
 const formulario = document.getElementById('formulario');
 
+function validarNascimento(campo) {
+    if (campo.validity.badInput) {
+        return 'Informe uma data de nascimento válida.';
+    }
+
+    if (!campo.value) {
+        return 'Informe sua data de nascimento.';
+    }
+
+    const hoje = new Date();
+    const limite = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+    if (campo.valueAsNumber > limite) {
+        return 'A data de nascimento não pode estar no futuro.';
+    }
+
+    return '';
+}
+
+function calcularDigitoCPF(digitos) {
+    const soma = digitos.reduce((total, digito, indice) => {
+        return total + digito * (digitos.length + 1 - indice);
+    }, 0);
+    const resto = soma % 11;
+    return resto < 2 ? 0 : 11 - resto;
+}
+
+function validarCPF(campo) {
+    const cpf = campo.value.trim();
+
+    if (!cpf) {
+        return 'Informe seu CPF.';
+    }
+
+    if (!/^(?:\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/.test(cpf)) {
+        return 'Informe um CPF com 11 dígitos, com ou sem pontuação.';
+    }
+
+    const numeros = cpf.replace(/[.-]/g, '');
+    const digitos = Array.from(numeros, Number);
+    const repetido = /^(\d)\1{10}$/.test(numeros);
+    const primeiro = calcularDigitoCPF(digitos.slice(0, 9));
+    const segundo = calcularDigitoCPF(digitos.slice(0, 10));
+
+    if (repetido || primeiro !== digitos[9] || segundo !== digitos[10]) {
+        return 'Informe um CPF com dígitos verificadores válidos.';
+    }
+
+    return '';
+}
+
 function validarEmail(campo) {
     if (!campo.value) {
         return 'Informe seu e-mail.';
@@ -39,6 +90,8 @@ function exibirErro(campo, mensagem) {
 }
 
 const validacoes = {
+    nascimento: validarNascimento,
+    cpf: validarCPF,
     email: validarEmail,
     telefone: validarTelefone,
 };
