@@ -56,7 +56,9 @@ function validarEmail(campo) {
         return 'Informe seu e-mail.';
     }
 
-    if (campo.validity.typeMismatch || !/^[^@]+@[^@]+\.[^@]+$/.test(campo.value)) {
+    const dominioComSufixo = /@[^@]+\.[^.@]{2,}$/.test(campo.value);
+
+    if (campo.validity.typeMismatch || !dominioComSufixo) {
         return 'Informe um e-mail no formato nome@exemplo.com.';
     }
 
