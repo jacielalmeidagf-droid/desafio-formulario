@@ -62,6 +62,10 @@ function validarEmail(campo) {
         return 'Informe um e-mail no formato nome@exemplo.com.';
     }
 
+    if (/@gmail\.co$/i.test(campo.value)) {
+        return 'Confira o domínio do e-mail. Você quis dizer @gmail.com?';
+    }
+
     return '';
 }
 
