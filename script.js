@@ -79,7 +79,11 @@ function validarTelefone(campo) {
 
 function exibirErro(campo, mensagem) {
     const erro = document.getElementById(`erro-${campo.id}`);
-    erro.textContent = mensagem;
+
+    if (erro.textContent !== mensagem) {
+        erro.textContent = mensagem;
+    }
+
     campo.classList.toggle('invalido', Boolean(mensagem));
 
     if (mensagem) {
@@ -89,16 +93,14 @@ function exibirErro(campo, mensagem) {
     }
 }
 
-const validacoes = {
+const camposValidados = Object.entries({
     nascimento: validarNascimento,
     cpf: validarCPF,
     email: validarEmail,
     telefone: validarTelefone,
-};
+}).map(([id, validar]) => ({ campo: document.getElementById(id), validar }));
 
-for (const [id, validar] of Object.entries(validacoes)) {
-    const campo = document.getElementById(id);
-
+for (const { campo, validar } of camposValidados) {
     campo.addEventListener('blur', () => {
         exibirErro(campo, validar(campo));
     });
@@ -111,7 +113,25 @@ for (const [id, validar] of Object.entries(validacoes)) {
 }
 
 formulario.addEventListener('reset', () => {
-    for (const id of Object.keys(validacoes)) {
-        exibirErro(document.getElementById(id), '');
+    for (const { campo } of camposValidados) {
+        exibirErro(campo, '');
     }
 });
+
+formulario.addEventListener('submit', evento => {
+    evento.preventDefault();
+    let primeiroInvalido = null;
+
+    for (const { campo, validar } of camposValidados) {
+        const mensagem = validar(campo);
+        exibirErro(campo, mensagem);
+
+        if (mensagem) {
+            primeiroInvalido ??= campo;
+        }
+    }
+
+    primeiroInvalido?.focus();
+});
+
+formulario.querySelector('button.enviar').type = 'submit';
